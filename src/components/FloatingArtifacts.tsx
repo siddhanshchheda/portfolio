@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Eraser, Pause, Play } from "lucide-react";
+import { Eraser, Play } from "lucide-react";
 import {
   playCameraShutter,
   playClapperSnap,
@@ -55,7 +55,7 @@ export function DeskLampCutout({ className = "" }: { className?: string }) {
 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/desk-lamp.png"
+          src="/images/desk-lamp.webp"
           alt="Minimalist desk lamp"
           draggable={false}
           className="relative z-10 h-auto w-full select-none object-contain"
@@ -143,7 +143,7 @@ export function MidnightMacBookLive({
       <div className="relative">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/midnight-macbook.png"
+          src="/images/midnight-macbook.webp"
           alt="Midnight Apple MacBook Air running live coding session"
           draggable={false}
           className="h-auto w-full select-none object-contain"
@@ -203,7 +203,7 @@ export function ClapperStoppedLive({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/clapper-real.png"
+        src="/images/clapper-real.webp"
         alt="STOPPED 24FPS cinema clapperboard"
         draggable={false}
         className="h-auto w-full select-none object-contain"
@@ -237,7 +237,7 @@ export function ControllerGamingLive({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/controller.png"
+        src="/images/controller.webp"
         alt="Gaming controller for Immortal Dead"
         draggable={false}
         className="h-auto w-full select-none object-contain"
@@ -255,17 +255,15 @@ export function SpotifyPodcastPopup({
   className?: string;
 }) {
   const { soundEnabled } = useDeskTheme();
-  const [isPlaying, setIsPlaying] = useState(true);
   const [seconds, setSeconds] = useState(84);
   const totalSeconds = 248;
 
   useEffect(() => {
-    if (!isPlaying) return;
     const timer = setInterval(() => {
       setSeconds((prev) => (prev + 1 >= totalSeconds ? 0 : prev + 1));
     }, 1000);
     return () => clearInterval(timer);
-  }, [isPlaying]);
+  }, []);
 
   const formatTime = (s: number) => {
     const m = Math.floor(s / 60);
@@ -276,37 +274,30 @@ export function SpotifyPodcastPopup({
   const progress = Math.round((seconds / totalSeconds) * 100);
 
   return (
-    <div
+    <a
+      href="https://open.spotify.com/show/1G7thXWqDXJTubxwEubnVO?si=90bd91f65e8c4d75"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Listen to A Curious Mind on Spotify"
       onMouseEnter={() => playPaperLift(soundEnabled)}
-      className={`cutout-silhouette w-60 rounded-2xl bg-[#121212] p-3 text-white sm:w-64 ${JACKIE_SPRING} ${
+      className={`cutout-silhouette block w-60 cursor-pointer rounded-2xl bg-[#121212] p-3 text-white sm:w-64 ${JACKIE_SPRING} ${
         organizedMode
           ? "hover:-translate-y-1.5 hover:scale-105"
           : "hover:z-30 hover:-rotate-3 hover:-translate-y-2 hover:scale-105"
       } ${className}`}
     >
       <div className="flex items-center gap-3">
-        <a
-          href="https://open.spotify.com/show/1G7thXWqDXJTubxwEubnVO?si=90bd91f65e8c4d75"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg"
-          title="Listen to A Curious Mind on Spotify"
-        >
+        <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/a-curious-mind.jpg"
+            src="/images/a-curious-mind.webp"
             alt="A Curious Mind Podcast Cover"
             draggable={false}
             className="h-full w-full object-cover"
           />
-        </a>
+        </div>
 
-        <a
-          href="https://open.spotify.com/show/1G7thXWqDXJTubxwEubnVO?si=90bd91f65e8c4d75"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="min-w-0 flex-1 text-left"
-        >
+        <div className="min-w-0 flex-1 text-left">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-[#1DB954]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#1DB954]" />
@@ -322,23 +313,17 @@ export function SpotifyPodcastPopup({
           <p className="truncate font-mono text-[10px] text-white/65">
             Every Sunday
           </p>
-        </a>
+        </div>
 
-        <button
-          type="button"
-          onClick={() => setIsPlaying((p) => !p)}
-          aria-label={isPlaying ? "Pause podcast preview" : "Play podcast preview"}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1DB954] text-[#121212] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        <span
+          aria-hidden="true"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1DB954] text-[#121212] transition-transform group-hover:scale-105"
         >
-          {isPlaying ? (
-            <Pause className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-          ) : (
-            <Play
-              className="h-3.5 w-3.5 translate-x-[0.5px] fill-current"
-              aria-hidden="true"
-            />
-          )}
-        </button>
+          <Play
+            className="h-3.5 w-3.5 translate-x-[0.5px] fill-current"
+            aria-hidden="true"
+          />
+        </span>
       </div>
 
       <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-white/15">
@@ -347,7 +332,7 @@ export function SpotifyPodcastPopup({
           style={{ width: `${progress}%` }}
         />
       </div>
-    </div>
+    </a>
   );
 }
 
@@ -422,7 +407,7 @@ export function JapaneseNotebookCutout({
       {/* Real stitched Japanese cream notebook photo */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/notebook-only.png"
+        src="/images/notebook-only.webp"
         alt="Japanese thread-bound cream notebook"
         draggable={false}
         className="h-auto w-full object-contain"
@@ -483,7 +468,7 @@ export function FountainPenCutout({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/fountain-pen.png"
+        src="/images/fountain-pen.webp"
         alt="Matte black fountain pen"
         draggable={false}
         className="h-auto w-full select-none object-contain"
@@ -513,7 +498,7 @@ export function MirrorCubeCutout({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/mirror-cube-clean.png"
+        src="/images/mirror-cube-clean.webp"
         alt="Silver Rubik's Mirror Cube"
         draggable={false}
         className="h-auto w-full select-none object-contain"
@@ -557,7 +542,7 @@ export function OrigamiSpacecraftCutout({
 
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/origami-spacecraft.png"
+        src="/images/origami-spacecraft.webp"
         alt="Paper origami spacecraft"
         draggable={false}
         className="relative z-10 h-auto w-full select-none object-contain"
@@ -585,7 +570,7 @@ export function VintageCameraCutout({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/vintage-camera.png"
+        src="/images/vintage-camera.webp"
         alt="Vintage 35mm rangefinder camera"
         draggable={false}
         className="h-auto w-full select-none object-contain"
@@ -613,7 +598,7 @@ export function BrowniePlateCutout({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/brownie-plate.png"
+        src="/images/brownie-plate.webp"
         alt="Fudgy chocolate brownie on ceramic plate"
         draggable={false}
         className="h-auto w-full select-none object-contain"

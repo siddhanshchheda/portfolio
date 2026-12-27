@@ -503,16 +503,18 @@ export function HeroSection() {
           {/* Side-Peeking Elements around Siddhansh */}
           <div
             data-flip-id="m-macbook"
-            className={`mobile-glide-item pointer-events-auto absolute z-10 ${
-              organizedMode ? "top-[28%] -left-[320px]" : "top-[28%] -left-24"
+            className={`mobile-glide-item pointer-events-auto absolute ${
+              organizedMode
+                ? "top-[21%] -left-[340px] z-10"
+                : "top-[21%] -left-[150px] z-40"
             }`}
           >
             <div
               className="mobile-glide-rot origin-left"
               data-messy-rot="-8"
               data-tidy-rot="0"
-              data-messy-scale="0.54"
-              data-tidy-scale="0.5"
+              data-messy-scale="0.82"
+              data-tidy-scale="0.7"
             >
               <MidnightMacBookLive organizedMode={organizedMode} />
             </div>
@@ -544,7 +546,7 @@ export function HeroSection() {
           {/* Bottom Mobile Row */}
           <div
             data-flip-id="m-spotify"
-            className={`mobile-glide-item pointer-events-auto absolute z-20 ${
+            className={`mobile-glide-item pointer-events-auto absolute z-40 ${
               organizedMode ? "bottom-[142px] left-2" : "bottom-[148px] -right-3"
             }`}
           >
@@ -561,7 +563,7 @@ export function HeroSection() {
 
           <div
             data-flip-id="m-clapper"
-            className={`mobile-glide-item pointer-events-auto absolute z-20 ${
+            className={`mobile-glide-item pointer-events-auto absolute z-40 ${
               organizedMode ? "bottom-[138px] right-3" : "bottom-[82px] left-2"
             }`}
           >
@@ -595,8 +597,8 @@ export function HeroSection() {
 
           <div
             data-flip-id="m-camera"
-            className={`mobile-glide-item pointer-events-auto absolute z-20 ${
-              organizedMode ? "bottom-6 left-4" : "bottom-[134px] -left-2"
+            className={`mobile-glide-item pointer-events-auto absolute z-30 ${
+              organizedMode ? "bottom-6 left-4" : "bottom-[225px] left-2"
             }`}
           >
             <div

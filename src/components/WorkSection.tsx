@@ -85,7 +85,7 @@ function ProjectArtwork({ item }: { item: MakeItem }) {
         <div className="flex items-center gap-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/a-curious-mind.jpg"
+            src="/images/a-curious-mind.webp"
             alt="A Curious Mind Podcast Cover"
             className="h-24 w-24 rounded-xl object-cover shadow-md sm:h-28 sm:w-28"
           />
