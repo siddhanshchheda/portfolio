@@ -1,26 +1,108 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #faf7f2;
+  --ink: #171717;
+  --ink-muted: #5c5852;
+  --accent: #1d4ed8;
+  --grid-line: rgba(23, 23, 23, 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-sans-display);
+  --font-mono: var(--font-mono-tech);
+  --font-hand: var(--font-hand-script);
+  --font-note: var(--font-hand-note);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans-display), system-ui, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* Warm canvas paper texture */
+.paper-surface {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(23, 23, 23, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(29, 78, 216, 0.02) 1px, transparent 0);
+  background-size: 24px 24px, 48px 48px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Freeform transparent silhouette drop-shadow (adapts cleanly to Lights-Off mode) */
+.cutout-silhouette {
+  filter: drop-shadow(0 14px 24px rgba(23, 23, 23, 0.14))
+    drop-shadow(0 4px 8px rgba(23, 23, 23, 0.08));
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+.cutout-silhouette:hover {
+  filter: drop-shadow(0 22px 36px rgba(23, 23, 23, 0.2))
+    drop-shadow(0 8px 14px rgba(23, 23, 23, 0.12));
+}
+
+/* AirDrop-style ambient glow behind Midnight MacBook */
+@keyframes airdrop-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.airdrop-glow {
+  animation: airdrop-pulse 3.4s ease-in-out infinite;
+}
+
+/* Crumpled paper sheet texture */
+.crumpled-paper {
+  background-color: #fcf8ef;
+  background-image:
+    linear-gradient(125deg, rgba(23, 23, 23, 0.04) 0%, transparent 42%, rgba(23, 23, 23, 0.055) 48%, transparent 54%),
+    linear-gradient(38deg, transparent 28%, rgba(23, 23, 23, 0.045) 46%, transparent 52%),
+    linear-gradient(162deg, rgba(255, 255, 255, 0.75) 15%, rgba(214, 204, 188, 0.32) 85%);
+  box-shadow:
+    0 24px 48px rgba(23, 23, 23, 0.22),
+    inset 0 0 28px rgba(175, 158, 132, 0.24);
+}
+
+/* Weightless 3D card for Work & Fun sections */
+.floating-card {
+  box-shadow:
+    0 18px 36px rgba(23, 23, 23, 0.06),
+    0 2px 8px rgba(23, 23, 23, 0.04);
+  transform-style: preserve-3d;
+}
+
+/* Glassmorphism modal pill */
+.glass-pill {
+  background: rgba(255, 253, 249, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  box-shadow: 0 20px 40px rgba(23, 23, 23, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .airdrop-glow {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
 }
